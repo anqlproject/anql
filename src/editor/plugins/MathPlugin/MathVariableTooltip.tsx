@@ -63,6 +63,36 @@ function getIdentifierAtPoint(
   const text = node.nodeValue || '';
   const offset = pointRange.startOffset;
 
+  const cellReferenceRegex =
+    /[a-zA-Z_][a-zA-Z0-9_]*\.[a-zA-Z_][a-zA-Z0-9_]*\[\d+\]/g;
+  let cellReferenceMatch: RegExpExecArray | null;
+  while ((cellReferenceMatch = cellReferenceRegex.exec(text)) !== null) {
+    const rangeStart = cellReferenceMatch.index;
+    const rangeEnd = rangeStart + cellReferenceMatch[0].length;
+    if (offset < rangeStart || offset > rangeEnd) continue;
+
+    try {
+      const wordRange = document.createRange();
+      wordRange.setStart(node, rangeStart);
+      wordRange.setEnd(node, rangeEnd);
+      const wordRect = wordRange.getBoundingClientRect();
+      if (
+        clientX < wordRect.left ||
+        clientX >= wordRect.right ||
+        clientY < wordRect.top ||
+        clientY >= wordRect.bottom
+      ) {
+        return null;
+      }
+      return {
+        word: cellReferenceMatch[0],
+        range: wordRange,
+      };
+    } catch {
+      return null;
+    }
+  }
+
   const isWordChar = (char: string) => /[a-zA-Z0-9_]/.test(char);
 
   let pos = offset;
@@ -145,9 +175,18 @@ function lookupVariable(
   const cleanWord = word.startsWith('@') ? word.slice(1) : word;
 
   if (cleanWord.includes('.')) {
-    const [tableName, colName] = cleanWord.split('.');
+    const cellReference = cleanWord.match(/^([^.]+)\.([^.]+)\[(\d+)\]$/);
+    const [tableName, columnName] = cleanWord.split('.');
+    const colName = cellReference?.[2] ?? columnName;
     const colData = tableVariables[tableName]?.[colName];
     if (colData) {
+      if (cellReference) {
+        const index = Number(cellReference[3]) - 1;
+        return {
+          name: cleanWord,
+          value: colData[index] === undefined ? 'undefined' : formatMathValue(colData[index]),
+        };
+      }
       return {
         name: `${tableName}.${colName}`,
         value: `[${colData.slice(0, 4).join(', ')}${colData.length > 4 ? ', ...' : ''}]`,
