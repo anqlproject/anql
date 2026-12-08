@@ -37,26 +37,23 @@
 
 ### Principes fondamentaux
 
-ANQL repose sur trois principes :
+ANQL repose sur quatre principes :
 
 - **Commencer simplement :** écrire ne devrait jamais nécessiter un modèle de base de données ni une étape de configuration.
 - **N’ajouter de la complexité que si nécessaire :** les tableaux, calculs et graphiques sont disponibles lorsqu’ils aident à développer une idée.
 - **Garder le raisonnement avec les données :** réunir les notes, calculs et visualisations dans un même document local.
+- **Faire grandir un savoir commun :** grâce aux références, chacun peut partager des textes, des équations, du code et des données sourcés, puis les réutiliser et les améliorer.
 
 ### À qui s’adresse ANQL ?
 
-ANQL s’adresse aux personnes qui veulent organiser leurs idées sans être contraintes d’utiliser un tableur, une base de données complexe ou un environnement de programmation.
+ANQL s’adresse aux personnes qui veulent organiser leurs idées et travailler avec leurs données sans devoir recourir à un tableur, à une base de données complexe ou à un environnement de programmation.
 
-- **Étudiants et chercheurs :** prendre des notes naturellement, organiser des données dans des tableaux, effectuer des calculs avec les blocs Math et visualiser les résultats avec des graphiques, le tout dans un seul document.
-- **Toute personne qui travaille avec des données et des calculs :** commerçants, travailleurs indépendants, analystes financiers et bien d’autres.
+- **Étudiants et chercheurs :** prendre des notes, organiser des données en tableaux, effectuer des calculs avec les blocs Math et visualiser les résultats dans un même document.
+- **Professionnels travaillant avec des données et des calculs :** commerçants, travailleurs indépendants, analystes financiers, entre autres.
 
 ### Pourquoi ANQL ?
 
-- **Excel** est excellent pour les analyses avancées.
-- **Notion** est excellent pour la collaboration et les bases de données partagées.
-- **Jupyter Notebook** est excellent pour les calculs basés sur du code.
-
-ANQL s’adresse à ce qui se trouve avant ou entre ces outils : un espace pour prendre de simples notes, organiser vos idées et travailler avec vos données, avec davantage de possibilités lorsque vous en avez besoin.
+ANQL réunit notes, tableaux, calculs et graphiques dans un même document. Vous pouvez commencer simplement, puis ajouter des outils au fil de vos besoins et vous appuyer sur les références partagées par la communauté.
 
 ---
 

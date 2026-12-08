@@ -37,26 +37,23 @@
 
 ### Core Principles
 
-The product is built around three principles:
+The product is built around four principles:
 
 - **Start simple:** writing should never require a database model or a setup step.
 - **Add complexity only when needed:** tables, calculations, and charts appear when they help the thought in front of you.
 - **Keep the reasoning with the data:** write your notes, calculations, and visualizations together in one local document.
+- **Build shared knowledge:** references let everyone contribute sourced text, equations, code, and data, then reuse and improve them.
 
 ### Who Is ANQL For?
 
-ANQL is for people who want to think clearly without being forced into a spreadsheet, a heavy database, or a coding environment.
+ANQL is for people who want to organize their ideas and work with their data without needing a spreadsheet, a complex database, or a programming environment.
 
-- Students and researchers: Take lecture notes naturally, organize data in tables, calculate with Math blocks, and visualize results with charts in one document.
-- Anyone working with data and calculations: merchants, freelancers, financial analysts, and more...
+- **Students and researchers:** take notes, organize data in tables, perform calculations with Math blocks, and visualize results in one document.
+- **Professionals working with data and calculations:** merchants, freelancers, financial analysts, and others.
 
 ### Why ANQL?
 
-- **Excel** is excellent for advanced analysis.
-- **Notion** is excellent for collaboration and shared databases.
-- **Jupyter Notebook** is excellent for code-driven computation.
-
-ANQL is built for the space before, or between, those tools: a place to write simple notes, organize your ideas, and work with your data, with more capabilities available when you need them.
+ANQL brings notes, tables, calculations, and charts together in one document. Start simple, add tools as your needs grow, and build on references shared by the community.
 
 ---
 
