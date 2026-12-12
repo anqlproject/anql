@@ -71,15 +71,21 @@ function hasReferenceDragData(event: DragEvent): boolean {
   );
 }
 
+function getDropTarget(event: DragEvent): HTMLElement | null {
+  const target = document.elementFromPoint(event.clientX, event.clientY);
+  if (isHTMLElement(target)) return target;
+  return isHTMLElement(event.target) ? event.target : null;
+}
+
 function isDropInsideEditor(event: DragEvent, editor: LexicalEditor): boolean {
-  const target = event.target;
+  const target = getDropTarget(event);
   const rootElement = editor.getRootElement();
-  return isHTMLElement(target) && rootElement !== null && rootElement.contains(target);
+  return target !== null && rootElement !== null && rootElement.contains(target);
 }
 
 function getReferenceDropRange(event: DragEvent, editor: LexicalEditor): Range | null {
-  const target = event.target;
-  if (isHTMLElement(target)) {
+  const target = getDropTarget(event);
+  if (target) {
     const tableContainer = target.closest<HTMLElement>('.table-container');
     const tableNodeKey = tableContainer?.dataset.nodeKey;
     const tableElement = tableNodeKey ? editor.getElementByKey(tableNodeKey) : null;
@@ -125,8 +131,8 @@ function insertReferenceIntoTableCell(
   reference: ReferenceJson,
   dropRange?: Range | null,
 ): boolean | null {
-  const target = event.target;
-  if (!isHTMLElement(target)) return null;
+  const target = getDropTarget(event);
+  if (!target) return null;
 
   const tableContainer = target.closest<HTMLElement>('.table-container');
   const cell = target.closest<HTMLElement>('.table-cell');
